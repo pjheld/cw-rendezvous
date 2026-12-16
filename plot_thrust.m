@@ -1,14 +1,8 @@
 function [] = plot_thrust(t,X,K)
 
-% Trim to capture point using relative distance
-capture_radius = 0.01; % km
-rel_dist = vecnorm(X(:,1:3), 2, 2);
-capture_idx = find(rel_dist <= capture_radius, 1, 'first');
-if isempty(capture_idx)
-    capture_idx = length(t);
-end
-t = t(1:capture_idx);
-X = X(1:capture_idx,:);
+[captured, idx, v_entry] = check_capture(X, 0.01, 1e-4);
+t = t(1:idx);
+X = X(1:idx,:);
 
 % Thrust at every timestep
 u_max = 3e-4; %km/s^2
@@ -22,6 +16,8 @@ delta_v = trapz(t, thrust_mag); % km/s
 fprintf('=== THRUST / CONTROL EFFORT ===\n')
 fprintf('Peak thrust magnitude: %.6e km/s^2\n', max(thrust_mag))
 fprintf('Total delta-v: %.6e km/s\n', delta_v)
+fprintf('Captured: %d\n', captured)
+fprintf('Entry speed: %.4f m/s\n', v_entry*1000)
 
 % Plotting
 figure();

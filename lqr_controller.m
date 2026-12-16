@@ -5,7 +5,7 @@
 function K = lqr_controller(A, B)
 
 % State cost matrix 
-Q = diag([1, 1, 1, 1, 1, 1]);
+Q = diag([1, 1, 1, 1e4, 1e4, 1e4]);
 
 % Control cost matrix (penalize fuel use equally in all directions)
 R = diag([1e8, 1e8, 1e8]);

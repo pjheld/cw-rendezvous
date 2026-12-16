@@ -1,4 +1,4 @@
-function [x0,t_span,n,a] = orbital_params()
+function [x0,t_span,n,a,mu] = orbital_params()
 
 % Earth Parameters
 mu = 398600.4418;    % gravitational parameter (km^3/s^2)

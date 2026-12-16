@@ -1,5 +1,12 @@
 clc; close all; clear;
 
-% Single rendezvous example with animation
+[x0,t_span,n,a,mu]=orbital_params();
+[A,B] = cw_dynamics(n);
+K = lqr_controller(A, B);
 [t, X] = rendezvous_sim();
-animate_rendezvous(t, X)
+
+plot_thrust(t,X,K);
+animate_rendezvous(t,X);
+monte_carlo_analysis();
+
+validate(x0,n,A)
